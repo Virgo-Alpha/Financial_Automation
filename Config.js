@@ -3,19 +3,19 @@
 
 const CONFIG = {
   // --- Email Settings ---
-  MY_EMAIL: "bensonkingori96@gmail.com", // Your primary email address
-  BROKER_EMAIL: "b.mugure@alustudent.com",   // Your stockbroker's email address
+  MY_EMAIL: "your_email@example.com", // Your primary email address
+  BROKER_EMAIL: "broker@example.com",   // Your stockbroker's email address
   
   // --- Payslip Email Settings ---
-  PAYSLIP_SENDER: "bensonm@stormguidance.com",
-  PAYSLIP_SUBJECT_CONTAINS: "SICORAX HRMS Payslip",
+  PAYSLIP_SENDER: "payslips@company.com",
+  PAYSLIP_SUBJECT_CONTAINS: "Your Monthly Payslip",
   
   // --- Contract Note Email Settings ---
-  CONTRACT_NOTE_SENDER: "mcbdirectmailing@mcb.mu",
-  CONTRACT_NOTE_SUBJECT_CONTAINS: "MCB Stockbrokers",
+  CONTRACT_NOTE_SENDER: "contracts@broker.com",
+  CONTRACT_NOTE_SUBJECT_CONTAINS: "Contract Note",
 
   // --- Drive Folder ---
-  FINANCE_FOLDER_ID: "1La1BhJVsPqM762_nyyq-lv2BZdtuqG3L",
+  FINANCE_FOLDER_ID: "YOUR_GOOGLE_DRIVE_FOLDER_ID",
 
   // --- Financial Settings ---
   MONTHLY_SALARY: 10000,

@@ -7,8 +7,8 @@
  */
 function storeApiKey() {
   const scriptProperties = PropertiesService.getScriptProperties();
-  // !!! PASTE YOUR API KEY HERE !!!
-  scriptProperties.setProperty('FINANCE_API_KEY', '2fTC8bVZE0C9fzkI6ZHiyIZyo3Pbrqvq');
+  // !!! PASTE YOUR API KEY HERE IN THE SECOND STRING !!!
+  scriptProperties.setProperty('FINANCE_API_KEY', 'YOUR_FINANCIAL_MODELING_PREP_API_KEY');
   Logger.log("API Key has been stored securely.");
 }
 
