@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+      body { padding: 20px; font-family: sans-serif; }
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 4px solid #3498db;
+        width: 20px;
+        height: 20px;
+        animation: spin 2s linear infinite;
+        display: inline-block;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      #status { margin-top: 15px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <h4>Place Trade Order</h4>
+    <p>Place a buy or sell order for <strong>AAPL</strong>.</p>
+    
+    <form id="tradeForm">
+      <div class="form-group">
+        <label for="tradeDirection">Action</label>
+        <select class="form-control" id="tradeDirection" name="tradeDirection">
+          <option value="Buy">Buy</option>
+          <option value="Sell">Sell</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity (Number of Shares)</label>
+        <input type="number" class="form-control" id="quantity" name="quantity" required>
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price (USD)</label>
+        <div class="input-group">
+          <input type="number" step="0.01" class="form-control" id="price" name="price" required>
+          <div class="input-group-append">
+            <button class="btn btn-outline-secondary" type="button" id="fetchPriceBtn">Get Live Price</button>
+          </div>
+        </div>
+        <small id="priceLoader" style="display:none;">Fetching... <div class="loader"></div></small>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Place Order</button>
+    </form>
+
+    <div id="status" class="alert" role="alert" style="display:none;"></div>
+
+    <script>
+      // Fetch live price when button is clicked
+      document.getElementById("fetchPriceBtn").addEventListener("click", () => {
+        document.getElementById("priceLoader").style.display = "block";
+        google.script.run
+          .withSuccessHandler(priceData => {
+            document.getElementById("priceLoader").style.display = "none";
+            if (priceData) {
+              document.getElementById("price").value = priceData.price.toFixed(2);
+            } else {
+              alert("Could not fetch live price.");
+            }
+          })
+          .getLiveStockPrice();
+      });
+
+      // Handle form submission
+      document.getElementById("tradeForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("submitBtn").disabled = true;
+        document.getElementById("status").style.display = "block";
+        document.getElementById("status").className = "alert alert-info";
+        document.getElementById("status").innerText = "Placing order...";
+
+        google.script.run
+          .withSuccessHandler(response => {
+            document.getElementById("status").innerText = response;
+            if (response.includes("Success")) {
+              document.getElementById("status").className = "alert alert-success";
+              setTimeout(google.script.host.close, 3000); // Close dialog on success
+            } else {
+              document.getElementById("status").className = "alert alert-danger";
+              document.getElementById("submitBtn").disabled = false;
+            }
+          })
+          .placeTradeOrder(this);
+      });
+    </script>
+  </body>
+</html>
